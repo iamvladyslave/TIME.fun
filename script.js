@@ -322,23 +322,23 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Token Card Interactions
-    const tokenCards = document.querySelectorAll('.token-card');
-    tokenCards.forEach(card => {
+    // Token Profile Card Interactions
+    const tokenProfileCards = document.querySelectorAll('.token-profile-card');
+    tokenProfileCards.forEach(card => {
         card.addEventListener('click', function() {
-            const tokenName = this.querySelector('h3').textContent;
-            console.log('Token card clicked:', tokenName);
+            const tokenName = this.querySelector('.token-profile-name').textContent;
+            console.log('Token profile clicked:', tokenName);
             
             // Add click animation
             this.style.transform = 'scale(0.98)';
             setTimeout(() => {
-                this.style.transform = 'translateY(-4px)';
+                this.style.transform = 'scale(1)';
             }, 150);
         });
     });
 
     // Copy Contract Address
-    const copyBtns = document.querySelectorAll('.copy-btn[data-contract]');
+    const copyBtns = document.querySelectorAll('.token-copy-btn[data-contract]');
     copyBtns.forEach(btn => {
         btn.addEventListener('click', function(e) {
             e.stopPropagation();
@@ -349,10 +349,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 const originalText = this.innerHTML;
                 this.innerHTML = '<i class="fas fa-check"></i>';
                 this.style.background = '#00d4aa';
+                this.style.color = 'white';
                 
                 setTimeout(() => {
                     this.innerHTML = originalText;
-                    this.style.background = '#444';
+                    this.style.background = 'white';
+                    this.style.color = 'black';
                 }, 2000);
             });
             
@@ -360,49 +362,26 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Token Actions
-    const viewBtns = document.querySelectorAll('.view-btn');
-    viewBtns.forEach(btn => {
+    // Token Add to Watchlist
+    const addToWatchlistBtns = document.querySelectorAll('.token-add-btn');
+    addToWatchlistBtns.forEach(btn => {
         btn.addEventListener('click', function(e) {
             e.stopPropagation();
-            const tokenCard = this.closest('.token-card');
-            const tokenName = tokenCard.querySelector('h3').textContent;
+            const tokenCard = this.closest('.token-profile-card');
+            const tokenName = tokenCard.querySelector('.token-profile-name').textContent;
             
-            console.log('View details for:', tokenName);
+            console.log('Added to watchlist:', tokenName);
             
-            // Simulate view action
-            this.innerHTML = 'Loading...';
-            this.style.background = '#666';
+            // Simulate add to watchlist
+            this.innerHTML = '<i class="fas fa-check"></i> Added to watchlist';
+            this.style.background = '#00d4aa';
+            this.style.color = 'white';
             
             setTimeout(() => {
-                this.innerHTML = 'View Details';
-                this.style.background = '#333';
-            }, 1500);
-        });
-    });
-
-    const copyInfoBtns = document.querySelectorAll('.action-btn.copy-btn');
-    copyInfoBtns.forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            const tokenCard = this.closest('.token-card');
-            const tokenName = tokenCard.querySelector('h3').textContent;
-            const tokenSymbol = tokenCard.querySelector('.token-symbol').textContent;
-            const contract = tokenCard.querySelector('.copy-btn[data-contract]').getAttribute('data-contract');
-            
-            const tokenInfo = `${tokenName} (${tokenSymbol})\nContract: ${contract}`;
-            
-            navigator.clipboard.writeText(tokenInfo).then(() => {
-                this.innerHTML = 'Copied!';
-                this.style.background = '#00d4aa';
-                
-                setTimeout(() => {
-                    this.innerHTML = 'Copy Info';
-                    this.style.background = '#333';
-                }, 2000);
-            });
-            
-            console.log('Token info copied:', tokenInfo);
+                this.innerHTML = '<i class="fas fa-plus"></i> Add to watchlist';
+                this.style.background = 'white';
+                this.style.color = 'black';
+            }, 3000);
         });
     });
 

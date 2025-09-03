@@ -7,7 +7,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>Sappy - TIME.FUN</title>
-    <link rel="stylesheet" href="styles.css?v=1.4">
+    <link rel="stylesheet" href="styles.css?v=1.5">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
@@ -196,175 +196,263 @@
                     Featured Tokens
                 </h2>
                 
-                <div class="tokens-grid">
-                    <div class="token-card">
-                        <div class="token-header">
-                            <div class="token-image">
+                <!-- MoonToken Profile -->
+                <div class="token-profile-card">
+                    <div class="token-profile-header">
+                        <div class="token-profile-picture">
+                            <div class="token-profile-icon rocket">
                                 <i class="fas fa-rocket"></i>
                             </div>
-                            <div class="token-info">
-                                <h3>MoonToken</h3>
-                                <p class="token-symbol">$MOON</p>
-                                <div class="token-rating">
-                                    <div class="stars">
+                        </div>
+                        <div class="token-profile-info">
+                            <div class="token-name-section">
+                                <h3 class="token-profile-name">MoonToken</h3>
+                                <span class="token-dot">.</span>
+                                <i class="fas fa-check-circle verified-badge"></i>
+                            </div>
+                            <div class="token-tag">
+                                <i class="fas fa-coins tag-icon"></i>
+                                DeFi Token
+                            </div>
+                            <p class="token-description">Next generation DeFi token with innovative staking rewards</p>
+                            <div class="token-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="rating-text">5.0 · 127 reviews · 98% response rate</span>
+                            </div>
+                            <div class="token-action-buttons">
+                                <button class="token-add-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Add to watchlist
+                                </button>
+                                <button class="token-copy-btn" data-contract="0x1234567890abcdef1234567890abcdef12345678">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                            <div class="token-contract-info">
+                                <i class="fas fa-link contract-icon"></i>
+                                <span>Contract: 0x1234...5678</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Token Links -->
+                    <div class="token-social-links">
+                        <a href="#" class="social-link website">
+                            <i class="fas fa-globe"></i>
+                            <span>Website</span>
+                        </a>
+                        <a href="#" class="social-link twitter">
+                            <i class="fab fa-twitter"></i>
+                            <span>Twitter</span>
+                        </a>
+                        <a href="#" class="social-link telegram">
+                            <i class="fab fa-telegram-plane"></i>
+                            <span>Telegram</span>
+                        </a>
+                        <a href="#" class="social-link chart">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Chart</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Token Reviews -->
+                    <div class="token-reviews">
+                        <h4>Recent Reviews</h4>
+                        <div class="review-item">
+                            <div class="reviewer-info">
+                                <div class="reviewer-avatar">JD</div>
+                                <div class="reviewer-details">
+                                    <span class="reviewer-name">John Doe</span>
+                                    <div class="review-stars">
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
                                     </div>
-                                    <span class="rating-count">(127 reviews)</span>
                                 </div>
                             </div>
-                        </div>
-                        
-                        <div class="token-details">
-                            <p class="token-description">Next generation DeFi token with innovative staking rewards</p>
-                            <div class="token-contract">
-                                <span class="label">Contract:</span>
-                                <span class="contract-address">0x1234...5678</span>
-                                <button class="copy-btn" data-contract="0x1234567890abcdef1234567890abcdef12345678">
-                                    <i class="fas fa-copy"></i>
-                                </button>
-                            </div>
-                        </div>
-                        
-                        <div class="token-links">
-                            <a href="#" class="token-link website">
-                                <i class="fas fa-globe"></i>
-                                Website
-                            </a>
-                            <a href="#" class="token-link twitter">
-                                <i class="fab fa-twitter"></i>
-                                Twitter
-                            </a>
-                            <a href="#" class="token-link telegram">
-                                <i class="fab fa-telegram-plane"></i>
-                                Telegram
-                            </a>
-                            <a href="#" class="token-link chart">
-                                <i class="fas fa-chart-line"></i>
-                                Chart
-                            </a>
-                        </div>
-                        
-                        <div class="token-actions">
-                            <button class="action-btn view-btn">View Details</button>
-                            <button class="action-btn copy-btn">Copy Info</button>
+                            <p class="review-text">"Amazing token! The staking rewards are incredible and the community is super active."</p>
                         </div>
                     </div>
-                    
-                    <div class="token-card">
-                        <div class="token-header">
-                            <div class="token-image">
+                </div>
+
+                <!-- DiamondHands Profile -->
+                <div class="token-profile-card">
+                    <div class="token-profile-header">
+                        <div class="token-profile-picture">
+                            <div class="token-profile-icon diamond">
                                 <i class="fas fa-diamond"></i>
                             </div>
-                            <div class="token-info">
-                                <h3>DiamondHands</h3>
-                                <p class="token-symbol">$DIAMOND</p>
-                                <div class="token-rating">
-                                    <div class="stars">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                    <span class="rating-count">(89 reviews)</span>
-                                </div>
-                            </div>
                         </div>
-                        
-                        <div class="token-details">
+                        <div class="token-profile-info">
+                            <div class="token-name-section">
+                                <h3 class="token-profile-name">DiamondHands</h3>
+                                <span class="token-dot">.</span>
+                                <i class="fas fa-check-circle verified-badge"></i>
+                            </div>
+                            <div class="token-tag">
+                                <i class="fas fa-hand-holding-usd tag-icon"></i>
+                                Long-term Token
+                            </div>
                             <p class="token-description">Community-driven token focused on long-term value creation</p>
-                            <div class="token-contract">
-                                <span class="label">Contract:</span>
-                                <span class="contract-address">0xabcd...efgh</span>
-                                <button class="copy-btn" data-contract="0xabcdef1234567890abcdef1234567890abcdef12">
+                            <div class="token-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="rating-text">5.0 · 89 reviews · 95% response rate</span>
+                            </div>
+                            <div class="token-action-buttons">
+                                <button class="token-add-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Add to watchlist
+                                </button>
+                                <button class="token-copy-btn" data-contract="0xabcdef1234567890abcdef1234567890abcdef12">
                                     <i class="fas fa-copy"></i>
                                 </button>
                             </div>
-                        </div>
-                        
-                        <div class="token-links">
-                            <a href="#" class="token-link website">
-                                <i class="fas fa-globe"></i>
-                                Website
-                            </a>
-                            <a href="#" class="token-link twitter">
-                                <i class="fab fa-twitter"></i>
-                                Twitter
-                            </a>
-                            <a href="#" class="token-link instagram">
-                                <i class="fab fa-instagram"></i>
-                                Instagram
-                            </a>
-                            <a href="#" class="token-link chart">
-                                <i class="fas fa-chart-line"></i>
-                                Chart
-                            </a>
-                        </div>
-                        
-                        <div class="token-actions">
-                            <button class="action-btn view-btn">View Details</button>
-                            <button class="action-btn copy-btn">Copy Info</button>
+                            <div class="token-contract-info">
+                                <i class="fas fa-link contract-icon"></i>
+                                <span>Contract: 0xabcd...efgh</span>
+                            </div>
                         </div>
                     </div>
                     
-                    <div class="token-card">
-                        <div class="token-header">
-                            <div class="token-image">
-                                <i class="fas fa-fire"></i>
-                            </div>
-                            <div class="token-info">
-                                <h3>FireToken</h3>
-                                <p class="token-symbol">$FIRE</p>
-                                <div class="token-rating">
-                                    <div class="stars">
+                    <!-- Token Links -->
+                    <div class="token-social-links">
+                        <a href="#" class="social-link website">
+                            <i class="fas fa-globe"></i>
+                            <span>Website</span>
+                        </a>
+                        <a href="#" class="social-link twitter">
+                            <i class="fab fa-twitter"></i>
+                            <span>Twitter</span>
+                        </a>
+                        <a href="#" class="social-link instagram">
+                            <i class="fab fa-instagram"></i>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="#" class="social-link chart">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Chart</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Token Reviews -->
+                    <div class="token-reviews">
+                        <h4>Recent Reviews</h4>
+                        <div class="review-item">
+                            <div class="reviewer-info">
+                                <div class="reviewer-avatar">AS</div>
+                                <div class="reviewer-details">
+                                    <span class="reviewer-name">Alice Smith</span>
+                                    <div class="review-stars">
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
                                     </div>
-                                    <span class="rating-count">(203 reviews)</span>
                                 </div>
                             </div>
+                            <p class="review-text">"Best investment this year! The team is transparent and tokenomics are solid."</p>
                         </div>
-                        
-                        <div class="token-details">
+                    </div>
+                </div>
+
+                <!-- FireToken Profile -->
+                <div class="token-profile-card">
+                    <div class="token-profile-header">
+                        <div class="token-profile-picture">
+                            <div class="token-profile-icon fire">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                        </div>
+                        <div class="token-profile-info">
+                            <div class="token-name-section">
+                                <h3 class="token-profile-name">FireToken</h3>
+                                <span class="token-dot">.</span>
+                                <i class="fas fa-check-circle verified-badge"></i>
+                            </div>
+                            <div class="token-tag">
+                                <i class="fas fa-fire tag-icon"></i>
+                                Yield Farming
+                            </div>
                             <p class="token-description">High-yield farming token with revolutionary burn mechanics</p>
-                            <div class="token-contract">
-                                <span class="label">Contract:</span>
-                                <span class="contract-address">0x9876...5432</span>
-                                <button class="copy-btn" data-contract="0x9876543210fedcba9876543210fedcba98765432">
+                            <div class="token-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="rating-text">5.0 · 203 reviews · 97% response rate</span>
+                            </div>
+                            <div class="token-action-buttons">
+                                <button class="token-add-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Add to watchlist
+                                </button>
+                                <button class="token-copy-btn" data-contract="0x9876543210fedcba9876543210fedcba98765432">
                                     <i class="fas fa-copy"></i>
                                 </button>
                             </div>
+                            <div class="token-contract-info">
+                                <i class="fas fa-link contract-icon"></i>
+                                <span>Contract: 0x9876...5432</span>
+                            </div>
                         </div>
-                        
-                        <div class="token-links">
-                            <a href="#" class="token-link website">
-                                <i class="fas fa-globe"></i>
-                                Website
-                            </a>
-                            <a href="#" class="token-link twitter">
-                                <i class="fab fa-twitter"></i>
-                                Twitter
-                            </a>
-                            <a href="#" class="token-link telegram">
-                                <i class="fab fa-telegram-plane"></i>
-                                Telegram
-                            </a>
-                            <a href="#" class="token-link chart">
-                                <i class="fas fa-chart-line"></i>
-                                Chart
-                            </a>
-                        </div>
-                        
-                        <div class="token-actions">
-                            <button class="action-btn view-btn">View Details</button>
-                            <button class="action-btn copy-btn">Copy Info</button>
+                    </div>
+                    
+                    <!-- Token Links -->
+                    <div class="token-social-links">
+                        <a href="#" class="social-link website">
+                            <i class="fas fa-globe"></i>
+                            <span>Website</span>
+                        </a>
+                        <a href="#" class="social-link twitter">
+                            <i class="fab fa-twitter"></i>
+                            <span>Twitter</span>
+                        </a>
+                        <a href="#" class="social-link telegram">
+                            <i class="fab fa-telegram-plane"></i>
+                            <span>Telegram</span>
+                        </a>
+                        <a href="#" class="social-link chart">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Chart</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Token Reviews -->
+                    <div class="token-reviews">
+                        <h4>Recent Reviews</h4>
+                        <div class="review-item">
+                            <div class="reviewer-info">
+                                <div class="reviewer-avatar">MK</div>
+                                <div class="reviewer-details">
+                                    <span class="reviewer-name">Mike Johnson</span>
+                                    <div class="review-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="review-text">"Incredible yields! The burn mechanism is genius and keeps the price stable."</p>
                         </div>
                     </div>
                 </div>
@@ -626,6 +714,6 @@
         </div>
     </main>
 
-    <script src="script.js?v=1.4"></script>
+    <script src="script.js?v=1.5"></script>
 </body>
 </html>

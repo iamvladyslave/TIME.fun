@@ -933,69 +933,124 @@ body {
     font-size: 20px;
 }
 
-.tokens-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 24px;
-}
-
-.token-card {
+/* Token Profile Cards */
+.token-profile-card {
     background: #1a1a1a;
     border-radius: 16px;
-    padding: 24px;
+    padding: 32px;
+    margin-bottom: 32px;
     border: 1px solid #333;
     transition: all 0.3s ease;
-    cursor: pointer;
 }
 
-.token-card:hover {
-    transform: translateY(-4px);
+.token-profile-card:hover {
     border-color: #ff69b4;
     box-shadow: 0 8px 25px rgba(255, 105, 180, 0.2);
 }
 
-.token-header {
+.token-profile-header {
     display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 20px;
+    gap: 24px;
+    margin-bottom: 24px;
 }
 
-.token-image {
-    width: 60px;
-    height: 60px;
-    background: linear-gradient(135deg, #ff69b4, #ff8da1);
-    border-radius: 12px;
+.token-profile-picture {
+    flex-shrink: 0;
+}
+
+.token-profile-icon {
+    width: 120px;
+    height: 120px;
+    border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
-    font-size: 24px;
-    flex-shrink: 0;
+    font-size: 48px;
+    position: relative;
 }
 
-.token-info {
+.token-profile-icon.rocket {
+    background: linear-gradient(135deg, #ff69b4, #ff8da1);
+}
+
+.token-profile-icon.diamond {
+    background: linear-gradient(135deg, #00d4aa, #00b894);
+}
+
+.token-profile-icon.fire {
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+}
+
+.token-profile-info {
     flex: 1;
 }
 
-.token-info h3 {
-    color: white;
-    font-size: 20px;
-    font-weight: 600;
-    margin-bottom: 4px;
+.token-name-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
 }
 
-.token-symbol {
+.token-profile-name {
+    font-size: 32px;
+    font-weight: 700;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.token-dot {
     color: #ff69b4;
+    font-size: 40px;
+    font-weight: 900;
+    animation: pulse 2s infinite;
+}
+
+.verified-badge {
+    color: #1da1f2;
+    font-size: 24px;
+}
+
+.token-tag {
+    background: linear-gradient(135deg, #333, #444);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    border: 1px solid #555;
+    transition: all 0.3s ease;
+}
+
+.token-tag:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+}
+
+.tag-icon {
+    color: #ff69b4;
+    font-size: 10px;
+}
+
+.token-description {
+    color: #ccc;
     font-size: 16px;
-    font-weight: 600;
-    margin-bottom: 8px;
+    line-height: 1.6;
+    margin-bottom: 16px;
 }
 
 .token-rating {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
+    margin-bottom: 24px;
 }
 
 .token-rating .stars {
@@ -1005,127 +1060,200 @@ body {
 
 .token-rating .stars i {
     color: #ffd700;
-    font-size: 12px;
+    font-size: 16px;
 }
 
-.rating-count {
+.rating-text {
     color: #999;
-    font-size: 12px;
+    font-size: 14px;
 }
 
-.token-details {
+.token-action-buttons {
+    display: flex;
+    gap: 12px;
     margin-bottom: 20px;
 }
 
-.token-description {
-    color: #ccc;
-    font-size: 14px;
-    line-height: 1.5;
-    margin-bottom: 16px;
-}
-
-.token-contract {
+.token-add-btn {
+    background: white;
+    color: black;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #333;
-    padding: 8px 12px;
-    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.2s ease;
 }
 
-.token-contract .label {
-    color: #999;
-    font-size: 12px;
+.token-add-btn:hover {
+    background: #f0f0f0;
+    transform: translateY(-1px);
 }
 
-.contract-address {
-    color: #00d4aa;
-    font-family: 'Courier New', monospace;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.copy-btn {
-    background: #444;
+.token-copy-btn {
+    background: white;
+    color: black;
     border: none;
-    color: #ccc;
-    width: 24px;
-    height: 24px;
-    border-radius: 4px;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 10px;
+    font-size: 16px;
     transition: all 0.2s ease;
 }
 
-.copy-btn:hover {
-    background: #ff69b4;
+.token-copy-btn:hover {
+    background: #f0f0f0;
+    transform: translateY(-1px);
+}
+
+.token-contract-info {
+    background: #333;
     color: white;
-}
-
-.token-links {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    margin-bottom: 20px;
-}
-
-.token-link {
+    padding: 12px 16px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #444;
+}
+
+.contract-icon {
+    color: #00d4aa;
+    font-size: 14px;
+}
+
+/* Token Social Links */
+.token-social-links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 20px;
     background: #333;
+    border-radius: 12px;
+    border: 1px solid #444;
+}
+
+.social-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 12px;
+    background: #444;
     color: #ccc;
     text-decoration: none;
     border-radius: 8px;
     font-size: 12px;
     transition: all 0.2s ease;
+    text-align: center;
 }
 
-.token-link:hover {
-    background: #444;
+.social-link:hover {
+    background: #555;
     color: white;
-    transform: translateY(-1px);
+    transform: translateY(-2px);
 }
 
-.token-link.website:hover { background: #ff69b4; }
-.token-link.twitter:hover { background: #1da1f2; }
-.token-link.telegram:hover { background: #0088cc; }
-.token-link.instagram:hover { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-.token-link.chart:hover { background: #00d4aa; }
+.social-link.website:hover { background: #ff69b4; }
+.social-link.twitter:hover { background: #1da1f2; }
+.social-link.telegram:hover { background: #0088cc; }
+.social-link.instagram:hover { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.social-link.chart:hover { background: #00d4aa; }
 
-.token-actions {
-    display: flex;
-    gap: 12px;
+.social-link i {
+    font-size: 20px;
 }
 
-.action-btn {
-    flex: 1;
+/* Token Reviews */
+.token-reviews {
     background: #333;
-    border: none;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #444;
+}
+
+.token-reviews h4 {
     color: white;
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-weight: 500;
-    cursor: pointer;
-    font-size: 14px;
-    transition: all 0.2s ease;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.action-btn:hover {
-    background: #444;
-    transform: translateY(-1px);
-}
-
-.view-btn:hover {
+.token-reviews h4::before {
+    content: '';
+    width: 4px;
+    height: 20px;
     background: #ff69b4;
+    border-radius: 2px;
 }
 
-.copy-btn:hover {
-    background: #00d4aa;
+.review-item {
+    background: #1a1a1a;
+    border-radius: 8px;
+    padding: 16px;
+    border: 1px solid #444;
+}
+
+.reviewer-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.reviewer-avatar {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #ff69b4, #ff8da1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.reviewer-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.reviewer-name {
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.review-stars {
+    display: flex;
+    gap: 2px;
+}
+
+.review-stars i {
+    color: #ffd700;
+    font-size: 10px;
+}
+
+.review-text {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.5;
+    font-style: italic;
 }
 
 /* Reviews Section */
