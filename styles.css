@@ -946,21 +946,12 @@ body {
 }
 
 .tokens-horizontal-scroll::-webkit-scrollbar {
-    height: 8px;
+    display: none;
 }
 
-.tokens-horizontal-scroll::-webkit-scrollbar-track {
-    background: #1a1a1a;
-    border-radius: 4px;
-}
-
-.tokens-horizontal-scroll::-webkit-scrollbar-thumb {
-    background: linear-gradient(90deg, #ff69b4, #00d4aa);
-    border-radius: 4px;
-}
-
-.tokens-horizontal-scroll::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(90deg, #ff8da1, #00e6b8);
+.tokens-horizontal-scroll {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 
 .tokens-scroll-container {
@@ -1056,8 +1047,9 @@ body {
 
 .token-profile-card:hover {
     border-color: #ff69b4;
-    box-shadow: 0 8px 25px rgba(255, 105, 180, 0.2);
-    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(255, 105, 180, 0.3);
+    transform: translateY(-8px) scale(1.02);
+    z-index: 10;
 }
 
 .token-profile-header {
@@ -1100,6 +1092,10 @@ body {
 
 .token-profile-icon.shiba {
     background: linear-gradient(135deg, #ff6b9d, #c44569);
+}
+
+.token-profile-icon.time {
+    background: linear-gradient(135deg, #ff69b4, #ff8da1);
 }
 
 .token-profile-icon.cardano {
