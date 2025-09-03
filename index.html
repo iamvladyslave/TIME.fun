@@ -7,7 +7,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>TIME Token - TIME.FUN</title>
-    <link rel="stylesheet" href="styles.css?v=1.8">
+    <link rel="stylesheet" href="styles.css?v=1.9">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
@@ -72,6 +72,34 @@
         </div>
     </header>
 
+    <!-- Hero Section with Floating Clock -->
+    <div class="hero-section">
+        <div class="floating-clock">
+            <div class="clock-face">
+                <div class="clock-center"></div>
+                <div class="clock-hand hour-hand"></div>
+                <div class="clock-hand minute-hand"></div>
+                <div class="clock-hand second-hand"></div>
+                <div class="clock-numbers">
+                    <span class="number number-12">12</span>
+                    <span class="number number-3">3</span>
+                    <span class="number number-6">6</span>
+                    <span class="number number-9">9</span>
+                </div>
+            </div>
+        </div>
+        <div class="clouds">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+            <div class="cloud cloud-4"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">TIME Token</h1>
+            <p class="hero-subtitle">The future of time-based tokens on Solana</p>
+        </div>
+    </div>
+
     <!-- Main Content -->
     <main class="main-content">
         <!-- Main Content Container -->
@@ -132,11 +160,7 @@
                     Solana Tokens
                 </h2>
                 
-                <div class="tokens-horizontal-scroll">
-                    <button class="scroll-nav-btn scroll-left">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <div class="tokens-scroll-container">
+                <div class="tokens-vertical-grid">
                                                 <!-- TIME Token Profile -->
                         <div class="token-profile-card">
                             <div class="token-profile-header">
@@ -406,91 +430,7 @@
 
             </div>
 
-            <!-- Token Reviews Section -->
-            <div class="reviews-section">
-                <h2 class="section-title">
-                    <i class="fas fa-star section-icon"></i>
-                    Token Reviews
-                </h2>
-                
-                <div class="reviews-container">
-                    <div class="review-item">
-                        <div class="review-header">
-                            <div class="reviewer-info">
-                                <div class="reviewer-avatar">JD</div>
-                                <div class="reviewer-details">
-                                    <h4>John Doe</h4>
-                                    <div class="review-stars">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <span class="review-date">2 days ago</span>
-                        </div>
-                        <p class="review-text">"MoonToken is absolutely amazing! The staking rewards are incredible and the community is super active. Highly recommended!"</p>
-                        <div class="review-token">
-                            <span class="review-token-label">Reviewing:</span>
-                            <span class="review-token-name">$MOON</span>
-                        </div>
-                    </div>
-                    
-                    <div class="review-item">
-                        <div class="review-header">
-                            <div class="reviewer-info">
-                                <div class="reviewer-avatar">AS</div>
-                                <div class="reviewer-details">
-                                    <h4>Alice Smith</h4>
-                                    <div class="review-stars">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <span class="review-date">1 week ago</span>
-                        </div>
-                        <p class="review-text">"DiamondHands has been my best investment this year. The team is transparent and the tokenomics are solid!"</p>
-                        <div class="review-token">
-                            <span class="review-token-label">Reviewing:</span>
-                            <span class="review-token-name">$DIAMOND</span>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- Add Review Form -->
-                <div class="add-review-form">
-                    <h3>Review a Token</h3>
-                    <div class="review-form-row">
-                        <div class="form-group">
-                            <label>Select Token:</label>
-                            <select class="token-select">
-                                <option value="">Choose a token...</option>
-                                <option value="moon">$MOON - MoonToken</option>
-                                <option value="diamond">$DIAMOND - DiamondHands</option>
-                                <option value="fire">$FIRE - FireToken</option>
-                            </select>
-                        </div>
-                        <div class="rating-input">
-                            <span>Rating:</span>
-                            <div class="star-rating">
-                                <i class="fas fa-star" data-rating="1"></i>
-                                <i class="fas fa-star" data-rating="2"></i>
-                                <i class="fas fa-star" data-rating="3"></i>
-                                <i class="fas fa-star" data-rating="4"></i>
-                                <i class="fas fa-star" data-rating="5"></i>
-                            </div>
-                        </div>
-                    </div>
-                    <textarea placeholder="Write your review about this token..." class="review-textarea"></textarea>
-                    <button class="submit-review-btn">Submit Review</button>
-                </div>
-            </div>
 
             <!-- Add Token Section -->
             <div class="add-token-section">
@@ -599,6 +539,6 @@
 
     </main>
 
-    <script src="script.js?v=1.8"></script>
+    <script src="script.js?v=1.9"></script>
 </body>
 </html>
