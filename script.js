@@ -322,9 +322,35 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Token Profile Card Interactions
+    // Token Profile Card Interactions with Scroll Locking
     const tokenProfileCards = document.querySelectorAll('.token-profile-card');
-    tokenProfileCards.forEach(card => {
+    const mainContainer = document.querySelector('.main-container');
+    
+    // Intersection Observer for smooth animations
+    const cardObserverOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, cardObserverOptions);
+    
+    tokenProfileCards.forEach((card, index) => {
+        // Initialize cards for animation
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+        
+        // Observe for scroll animations
+        cardObserver.observe(card);
+        
+        // Click interactions
         card.addEventListener('click', function() {
             const tokenName = this.querySelector('.token-profile-name').textContent;
             console.log('Token profile clicked:', tokenName);
@@ -336,6 +362,31 @@ document.addEventListener('DOMContentLoaded', function() {
             }, 150);
         });
     });
+    
+    // Smooth scroll to specific token
+    function scrollToToken(tokenName) {
+        const tokenCard = Array.from(tokenProfileCards).find(card => 
+            card.querySelector('.token-profile-name').textContent === tokenName
+        );
+        
+        if (tokenCard) {
+            tokenCard.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+    }
+    
+    // Add scroll indicators
+    const scrollIndicator = document.createElement('div');
+    scrollIndicator.className = 'scroll-indicator';
+    scrollIndicator.innerHTML = `
+        <div class="scroll-arrow">
+            <i class="fas fa-chevron-down"></i>
+            <span>Scroll to explore more tokens</span>
+        </div>
+    `;
+    document.querySelector('.tokens-section').appendChild(scrollIndicator);
 
     // Copy Contract Address
     const copyBtns = document.querySelectorAll('.token-copy-btn[data-contract]');
