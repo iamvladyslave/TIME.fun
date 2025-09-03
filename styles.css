@@ -468,25 +468,24 @@ body {
     margin-bottom: 24px;
 }
 
-.group-chat-card {
-    background: #333;
-    border-radius: 16px;
-    padding: 24px;
-    display: flex;
-    gap: 20px;
-}
-
-.chat-icon {
-    flex-shrink: 0;
-    width: 48px;
-    height: 48px;
+.chat-icon-large {
+    width: 64px;
+    height: 64px;
     background: #666;
-    border-radius: 12px;
+    border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
-    font-size: 20px;
+    font-size: 28px;
+    margin: 0 auto 24px;
+}
+
+.group-chat-card {
+    background: #333;
+    border-radius: 16px;
+    padding: 24px;
+    display: block;
 }
 
 .chat-info {
@@ -559,6 +558,47 @@ body {
 .member-avatar.person {
     background: #666;
     color: white;
+}
+
+/* Chat Action Buttons */
+.chat-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.chat-action-btn {
+    flex: 1;
+    background: #444;
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.chat-action-btn:hover {
+    background: #555;
+    transform: translateY(-1px);
+}
+
+.chat-action-btn.buy {
+    background: #00d4aa;
+}
+
+.chat-action-btn.buy:hover {
+    background: #00b894;
+}
+
+.chat-action-btn.sell {
+    background: #ff4757;
+}
+
+.chat-action-btn.sell:hover {
+    background: #ff3742;
 }
 
 /* Right Sidebar */

@@ -44,6 +44,38 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    // Chat action buttons
+    const chatActionBtns = document.querySelectorAll('.chat-action-btn');
+    chatActionBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const action = this.textContent.toLowerCase();
+            console.log(`${action} action clicked`);
+            
+            // Add loading state
+            const originalText = this.innerHTML;
+            this.innerHTML = 'Processing...';
+            this.style.opacity = '0.7';
+            
+            // Simulate processing
+            setTimeout(() => {
+                this.innerHTML = originalText;
+                this.style.opacity = '1';
+                
+                if (action === 'buy') {
+                    this.style.background = '#00b894';
+                    setTimeout(() => {
+                        this.style.background = '#00d4aa';
+                    }, 1000);
+                } else if (action === 'sell') {
+                    this.style.background = '#ff3742';
+                    setTimeout(() => {
+                        this.style.background = '#ff4757';
+                    }, 1000);
+                }
+            }, 1500);
+        });
+    });
+
     // Quantity input validation
     const quantityInput = document.querySelector('.quantity-input');
     if (quantityInput) {
