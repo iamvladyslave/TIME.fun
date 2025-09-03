@@ -175,7 +175,168 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Smooth scrolling for navigation
+    // Add some subtle animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe elements for animation
+    const animatedElements = document.querySelectorAll('.profile-card, .group-chat-card, .buy-section, .portfolio-item, .review-item, .contact-item');
+    animatedElements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'all 0.6s ease';
+        observer.observe(el);
+    });
+
+    // Star Rating System
+    const starRating = document.querySelector('.star-rating');
+    if (starRating) {
+        const stars = starRating.querySelectorAll('i');
+        let currentRating = 0;
+
+        stars.forEach((star, index) => {
+            star.addEventListener('click', function() {
+                const rating = index + 1;
+                currentRating = rating;
+                
+                // Update star display
+                stars.forEach((s, i) => {
+                    if (i < rating) {
+                        s.classList.add('active');
+                    } else {
+                        s.classList.remove('active');
+                    }
+                });
+                
+                console.log('Rating selected:', rating);
+            });
+
+            star.addEventListener('mouseenter', function() {
+                const rating = index + 1;
+                stars.forEach((s, i) => {
+                    if (i < rating) {
+                        s.style.color = '#ffd700';
+                    } else {
+                        s.style.color = '#666';
+                    }
+                });
+            });
+
+            star.addEventListener('mouseleave', function() {
+                stars.forEach((s, i) => {
+                    if (i < currentRating) {
+                        s.style.color = '#ffd700';
+                    } else {
+                        s.style.color = '#666';
+                    }
+                });
+            });
+        });
+    }
+
+    // Submit Review Functionality
+    const submitReviewBtn = document.querySelector('.submit-review-btn');
+    if (submitReviewBtn) {
+        submitReviewBtn.addEventListener('click', function() {
+            const rating = document.querySelectorAll('.star-rating i.active').length;
+            const reviewText = document.querySelector('.review-textarea').value;
+            
+            if (rating === 0) {
+                alert('Please select a rating');
+                return;
+            }
+            
+            if (!reviewText.trim()) {
+                alert('Please write a review');
+                return;
+            }
+            
+            // Simulate review submission
+            this.innerHTML = 'Submitting...';
+            this.style.background = '#666';
+            
+            setTimeout(() => {
+                this.innerHTML = 'Review Submitted!';
+                this.style.background = '#00d4aa';
+                
+                // Reset form
+                setTimeout(() => {
+                    this.innerHTML = 'Submit Review';
+                    this.style.background = '#ff69b4';
+                    document.querySelector('.review-textarea').value = '';
+                    document.querySelectorAll('.star-rating i').forEach(star => {
+                        star.classList.remove('active');
+                        star.style.color = '#666';
+                    });
+                    currentRating = 0;
+                }, 2000);
+            }, 1500);
+            
+            console.log('Review submitted:', { rating, reviewText });
+        });
+    }
+
+    // Contact Form Functionality
+    const contactForm = document.querySelector('.contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const name = this.querySelector('input[type="text"]').value;
+            const email = this.querySelector('input[type="email"]').value;
+            const message = this.querySelector('textarea').value;
+            
+            // Simulate form submission
+            const submitBtn = this.querySelector('.contact-submit-btn');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = 'Sending...';
+            submitBtn.style.background = '#666';
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = 'Message Sent!';
+                submitBtn.style.background = '#00d4aa';
+                
+                // Reset form
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.style.background = 'linear-gradient(135deg, #ff69b4, #ff8da1)';
+                    this.reset();
+                }, 2000);
+            }, 1500);
+            
+            console.log('Contact form submitted:', { name, email, message });
+        });
+    }
+
+    // Portfolio Item Interactions
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+    portfolioItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const title = this.querySelector('h3').textContent;
+            console.log('Portfolio item clicked:', title);
+            
+            // Add click animation
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = 'translateY(-4px)';
+            }, 150);
+        });
+    });
+
+    // Smooth scrolling for all internal links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
@@ -189,45 +350,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Add hover effects to interactive elements
-    const interactiveElements = document.querySelectorAll('button, .nav-tab, .action-tab, .unit-btn, .duration-btn');
-    interactiveElements.forEach(element => {
-        element.addEventListener('mouseenter', function() {
-            this.style.transform = 'translateY(-1px)';
-            this.style.transition = 'all 0.2s ease';
-        });
-        
-        element.addEventListener('mouseleave', function() {
-            this.style.transform = 'translateY(0)';
-        });
-    });
-
-    // Simulate real-time price updates
-    function updatePrice() {
-        const priceElement = document.querySelector('.price');
-        const changeElement = document.querySelector('.price-change');
-        
-        if (priceElement && changeElement) {
-            const currentPrice = parseFloat(priceElement.textContent.replace('$', ''));
-            const change = (Math.random() - 0.5) * 0.1; // Random change between -5% and +5%
-            const newPrice = currentPrice * (1 + change);
-            
-            priceElement.textContent = '$' + newPrice.toFixed(2);
-            
-            if (change > 0) {
-                changeElement.textContent = '+' + (change * 100).toFixed(2) + '%';
-                changeElement.className = 'price-change positive';
-            } else {
-                changeElement.textContent = (change * 100).toFixed(2) + '%';
-                changeElement.className = 'price-change negative';
-            }
-        }
-    }
-
-    // Update price every 10 seconds
-    setInterval(updatePrice, 10000);
-
-    // Add loading states
+    // Add loading states for all buttons
     function addLoadingState(element, text) {
         const originalText = element.innerHTML;
         element.innerHTML = text;
@@ -241,7 +364,55 @@ document.addEventListener('DOMContentLoaded', function() {
         };
     }
 
-    // Keyboard shortcuts
+    // Enhanced hover effects for interactive elements
+    const enhancedElements = document.querySelectorAll('.portfolio-item, .review-item, .contact-item, .portfolio-tag');
+    enhancedElements.forEach(element => {
+        element.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-2px)';
+            this.style.transition = 'all 0.2s ease';
+        });
+        
+        element.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+
+    // Portfolio tag interactions
+    const portfolioTags = document.querySelectorAll('.portfolio-tag');
+    portfolioTags.forEach(tag => {
+        tag.addEventListener('click', function() {
+            const tagText = this.textContent;
+            console.log('Portfolio tag clicked:', tagText);
+            
+            // Add click effect
+            this.style.background = '#ff69b4';
+            this.style.color = 'white';
+            
+            setTimeout(() => {
+                this.style.background = '#333';
+                this.style.color = '#ff69b4';
+            }, 300);
+        });
+    });
+
+    // Contact info interactions
+    const contactItems = document.querySelectorAll('.contact-item');
+    contactItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const type = this.querySelector('h4').textContent;
+            const value = this.querySelector('p').textContent;
+            
+            console.log('Contact info clicked:', { type, value });
+            
+            // Add click animation
+            this.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+        });
+    });
+
+    // Enhanced keyboard navigation
     document.addEventListener('keydown', function(e) {
         // Cmd/Ctrl + K for search
         if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
@@ -260,31 +431,33 @@ document.addEventListener('DOMContentLoaded', function() {
                 searchInput.value = '';
             }
         }
+        
+        // Tab navigation for portfolio items
+        if (e.key === 'Tab') {
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            portfolioItems.forEach(item => {
+                item.style.outline = 'none';
+            });
+        }
     });
 
-    // Add some subtle animations
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
+    // Add some fun interactions
+    let clickCount = 0;
+    const logo = document.querySelector('.logo');
+    if (logo) {
+        logo.addEventListener('click', function() {
+            clickCount++;
+            if (clickCount >= 5) {
+                this.style.transform = 'rotate(360deg)';
+                this.style.transition = 'transform 1s ease';
+                setTimeout(() => {
+                    this.style.transform = 'rotate(0deg)';
+                    clickCount = 0;
+                }, 1000);
             }
         });
-    }, observerOptions);
+    }
 
-    // Observe elements for animation
-    const animatedElements = document.querySelectorAll('.profile-card, .group-chat-card, .buy-section');
-    animatedElements.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'all 0.6s ease';
-        observer.observe(el);
-    });
-
-    console.log('TIME.FUN Sappy Landing Page loaded successfully!');
+    console.log('TIME.FUN Sappy Enhanced Landing Page loaded successfully!');
+    console.log('Features: Portfolio, Reviews, Contact Form, Interactive Elements');
 });
