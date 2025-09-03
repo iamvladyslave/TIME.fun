@@ -377,13 +377,45 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     
+    // Horizontal scroll navigation
+    const scrollLeftBtn = document.querySelector('.scroll-left');
+    const scrollRightBtn = document.querySelector('.scroll-right');
+    const tokensScrollContainer = document.querySelector('.tokens-scroll-container');
+    
+    if (scrollLeftBtn && scrollRightBtn && tokensScrollContainer) {
+        const scrollAmount = 400; // Width of one token card + gap
+        
+        scrollLeftBtn.addEventListener('click', () => {
+            tokensScrollContainer.scrollBy({
+                left: -scrollAmount,
+                behavior: 'smooth'
+            });
+        });
+        
+        scrollRightBtn.addEventListener('click', () => {
+            tokensScrollContainer.scrollBy({
+                left: scrollAmount,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Show/hide navigation buttons based on scroll position
+        tokensScrollContainer.addEventListener('scroll', () => {
+            const isAtStart = tokensScrollContainer.scrollLeft === 0;
+            const isAtEnd = tokensScrollContainer.scrollLeft + tokensScrollContainer.clientWidth >= tokensScrollContainer.scrollWidth;
+            
+            scrollLeftBtn.style.opacity = isAtStart ? '0.5' : '1';
+            scrollRightBtn.style.opacity = isAtEnd ? '0.5' : '1';
+        });
+    }
+    
     // Add scroll indicators
     const scrollIndicator = document.createElement('div');
     scrollIndicator.className = 'scroll-indicator';
     scrollIndicator.innerHTML = `
         <div class="scroll-arrow">
-            <i class="fas fa-chevron-down"></i>
-            <span>Scroll to explore more tokens</span>
+            <i class="fas fa-chevron-right"></i>
+            <span>Swipe left/right to explore more tokens</span>
         </div>
     `;
     document.querySelector('.tokens-section').appendChild(scrollIndicator);

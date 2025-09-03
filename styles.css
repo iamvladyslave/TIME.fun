@@ -931,9 +931,81 @@ body {
     margin-bottom: 4px;
 }
 
-/* Tokens Section */
+/* Tokens Section with Horizontal Scroll */
 .tokens-section {
     margin-bottom: 48px;
+}
+
+.tokens-horizontal-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #ff69b4 #1a1a1a;
+    margin: 0 -32px;
+    padding: 0 32px;
+}
+
+.tokens-horizontal-scroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+.tokens-horizontal-scroll::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    border-radius: 4px;
+}
+
+.tokens-horizontal-scroll::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #ff69b4, #00d4aa);
+    border-radius: 4px;
+}
+
+.tokens-horizontal-scroll::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg, #ff8da1, #00e6b8);
+}
+
+.tokens-scroll-container {
+    display: flex;
+    gap: 24px;
+    min-width: max-content;
+    padding: 8px 0;
+}
+
+/* Scroll Navigation Buttons */
+.scroll-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(26, 26, 26, 0.9);
+    border: 1px solid #333;
+    color: #ff69b4;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+}
+
+.scroll-nav-btn:hover {
+    background: rgba(255, 105, 180, 0.2);
+    border-color: #ff69b4;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.scroll-nav-btn.scroll-left {
+    left: 16px;
+}
+
+.scroll-nav-btn.scroll-right {
+    right: 16px;
+}
+
+.tokens-horizontal-scroll {
+    position: relative;
 }
 
 .section-title {
@@ -956,11 +1028,14 @@ body {
     background: #1a1a1a;
     border-radius: 16px;
     padding: 32px;
-    margin-bottom: 32px;
+    margin-bottom: 0;
     border: 1px solid #333;
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
+    min-width: 400px;
+    max-width: 400px;
+    flex-shrink: 0;
 }
 
 .token-profile-card::before {
