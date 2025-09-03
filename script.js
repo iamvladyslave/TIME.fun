@@ -287,52 +287,122 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Contact Form Functionality
-    const contactForm = document.querySelector('.contact-form');
-    if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
+    // Add Token Form Functionality
+    const addTokenForm = document.querySelector('.add-token-form');
+    if (addTokenForm) {
+        addTokenForm.addEventListener('submit', function(e) {
             e.preventDefault();
             
-            const formData = new FormData(this);
-            const name = this.querySelector('input[type="text"]').value;
-            const email = this.querySelector('input[type="email"]').value;
-            const message = this.querySelector('textarea').value;
+            const tokenName = this.querySelector('input[placeholder*="MoonToken"]').value;
+            const tokenSymbol = this.querySelector('input[placeholder*="MOON"]').value;
+            const description = this.querySelector('textarea').value;
+            const contract = this.querySelector('input[placeholder*="0x"]').value;
+            const network = this.querySelector('select').value;
             
             // Simulate form submission
-            const submitBtn = this.querySelector('.contact-submit-btn');
+            const submitBtn = this.querySelector('.add-token-btn');
             const originalText = submitBtn.innerHTML;
             
-            submitBtn.innerHTML = 'Sending...';
+            submitBtn.innerHTML = 'Submitting...';
             submitBtn.style.background = '#666';
             
             setTimeout(() => {
-                submitBtn.innerHTML = 'Message Sent!';
+                submitBtn.innerHTML = 'Token Submitted!';
                 submitBtn.style.background = '#00d4aa';
                 
                 // Reset form
                 setTimeout(() => {
                     submitBtn.innerHTML = originalText;
-                    submitBtn.style.background = 'linear-gradient(135deg, #ff69b4, #ff8da1)';
+                    submitBtn.style.background = 'linear-gradient(135deg, #00d4aa, #00b894)';
                     this.reset();
                 }, 2000);
             }, 1500);
             
-            console.log('Contact form submitted:', { name, email, message });
+            console.log('Token submitted:', { tokenName, tokenSymbol, description, contract, network });
         });
     }
 
-    // Portfolio Item Interactions
-    const portfolioItems = document.querySelectorAll('.portfolio-item');
-    portfolioItems.forEach(item => {
-        item.addEventListener('click', function() {
-            const title = this.querySelector('h3').textContent;
-            console.log('Portfolio item clicked:', title);
+    // Token Card Interactions
+    const tokenCards = document.querySelectorAll('.token-card');
+    tokenCards.forEach(card => {
+        card.addEventListener('click', function() {
+            const tokenName = this.querySelector('h3').textContent;
+            console.log('Token card clicked:', tokenName);
             
             // Add click animation
-            this.style.transform = 'scale(0.95)';
+            this.style.transform = 'scale(0.98)';
             setTimeout(() => {
                 this.style.transform = 'translateY(-4px)';
             }, 150);
+        });
+    });
+
+    // Copy Contract Address
+    const copyBtns = document.querySelectorAll('.copy-btn[data-contract]');
+    copyBtns.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const contract = this.getAttribute('data-contract');
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(contract).then(() => {
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i>';
+                this.style.background = '#00d4aa';
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.style.background = '#444';
+                }, 2000);
+            });
+            
+            console.log('Contract copied:', contract);
+        });
+    });
+
+    // Token Actions
+    const viewBtns = document.querySelectorAll('.view-btn');
+    viewBtns.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const tokenCard = this.closest('.token-card');
+            const tokenName = tokenCard.querySelector('h3').textContent;
+            
+            console.log('View details for:', tokenName);
+            
+            // Simulate view action
+            this.innerHTML = 'Loading...';
+            this.style.background = '#666';
+            
+            setTimeout(() => {
+                this.innerHTML = 'View Details';
+                this.style.background = '#333';
+            }, 1500);
+        });
+    });
+
+    const copyInfoBtns = document.querySelectorAll('.action-btn.copy-btn');
+    copyInfoBtns.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const tokenCard = this.closest('.token-card');
+            const tokenName = tokenCard.querySelector('h3').textContent;
+            const tokenSymbol = tokenCard.querySelector('.token-symbol').textContent;
+            const contract = tokenCard.querySelector('.copy-btn[data-contract]').getAttribute('data-contract');
+            
+            const tokenInfo = `${tokenName} (${tokenSymbol})\nContract: ${contract}`;
+            
+            navigator.clipboard.writeText(tokenInfo).then(() => {
+                this.innerHTML = 'Copied!';
+                this.style.background = '#00d4aa';
+                
+                setTimeout(() => {
+                    this.innerHTML = 'Copy Info';
+                    this.style.background = '#333';
+                }, 2000);
+            });
+            
+            console.log('Token info copied:', tokenInfo);
         });
     });
 
