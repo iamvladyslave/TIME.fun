@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sappy - TIME.FUN</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Browser Interface (Top Bar) -->
+    <div class="browser-bar">
+        <div class="browser-controls">
+            <button class="browser-btn"><i class="fas fa-arrow-left"></i></button>
+            <button class="browser-btn"><i class="fas fa-arrow-right"></i></button>
+            <button class="browser-btn"><i class="fas fa-redo"></i></button>
+            <button class="browser-btn"><i class="fas fa-home"></i></button>
+            <button class="browser-btn"><i class="fas fa-star"></i></button>
+            <button class="browser-btn"><i class="fas fa-download"></i></button>
+            <button class="browser-btn"><i class="fas fa-user"></i></button>
+            <button class="browser-btn"><i class="fas fa-ellipsis-h"></i></button>
+        </div>
+        <div class="url-bar">
+            <span class="url">time.fun/Sappy</span>
+        </div>
+        <button class="bookmarks-btn">All Bookmarks</button>
+    </div>
+
+    <!-- Site Header -->
+    <header class="site-header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-x">X</span>
+                <span class="logo-text">TIME.FUN</span>
+            </div>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search" class="search-input">
+                <span class="search-shortcut">⌘K</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <span class="followers">9,120 Followers</span>
+            <button class="get-started-btn">Get started</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Left Column -->
+        <div class="content-left">
+            <!-- Sappy Profile Card -->
+            <div class="profile-card">
+                <div class="profile-picture">
+                    <div class="profile-icon">
+                        <div class="face-drawing">
+                            <div class="eyes">
+                                <div class="eye left"></div>
+                                <div class="eye right"></div>
+                            </div>
+                            <div class="nose"></div>
+                            <div class="whiskers">
+                                <div class="whisker left-top"></div>
+                                <div class="whisker left-bottom"></div>
+                                <div class="whisker right-top"></div>
+                                <div class="whisker right-bottom"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-info">
+                    <div class="name-section">
+                        <h1 class="profile-name">Sappy</h1>
+                        <i class="fas fa-check-circle verified-badge"></i>
+                    </div>
+                    <div class="tag">Companies</div>
+                    <p class="description">Building the new world</p>
+                    <div class="rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="rating-text">5 · 0 reviews · 100% response rate</span>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="add-btn">
+                            <i class="fas fa-plus"></i>
+                            Add to watchlist
+                        </button>
+                        <button class="close-btn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="donation-message">
+                        <i class="fas fa-gift donation-icon"></i>
+                        <span>10% of proceeds will be donated to St. Jude Childrens Research Hospital</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="nav-tabs">
+                <button class="nav-tab active">About Me</button>
+                <button class="nav-tab">Market</button>
+                <button class="nav-tab">Activity</button>
+                <button class="nav-tab">Auctions</button>
+            </nav>
+
+            <!-- Access Section -->
+            <div class="access-section">
+                <h2 class="access-title">Get access to Sappy</h2>
+                <p class="access-description">Use your purchased minutes to connect with Sappy</p>
+                
+                <div class="group-chat-card">
+                    <div class="chat-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="chat-info">
+                        <h3 class="chat-title">Group Chat</h3>
+                        <p class="chat-description">Join and connect with Sappy in an exclusive group chat with other users.</p>
+                        <div class="chat-details">
+                            <div class="price-info">
+                                <span class="label">Price</span>
+                                <span class="value">free for holders of 1 minute</span>
+                            </div>
+                            <div class="members-info">
+                                <span class="label">Chat members</span>
+                                <div class="member-avatars">
+                                    <div class="member-avatar pink">X</div>
+                                    <div class="member-avatar black">X</div>
+                                    <div class="member-avatar person">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column - Action Sidebar -->
+        <div class="content-right">
+            <!-- Buy/Sell Tabs -->
+            <div class="action-tabs">
+                <button class="action-tab active">Buy</button>
+                <button class="action-tab">Sell</button>
+            </div>
+
+            <!-- Buy Minutes Section -->
+            <div class="buy-section">
+                <h3 class="buy-title">Buy minutes</h3>
+                <div class="price-info">
+                    <span class="price">$0.74</span>
+                    <span class="price-change positive">+217.69%</span>
+                </div>
+                
+                <!-- Candlestick Chart -->
+                <div class="chart-container">
+                    <div class="chart">
+                        <div class="chart-line"></div>
+                        <div class="candlestick teal large"></div>
+                        <div class="candlestick teal small"></div>
+                        <div class="candlestick red small"></div>
+                        <div class="candlestick teal medium"></div>
+                        <div class="candlestick red small"></div>
+                    </div>
+                    <a href="#" class="chart-link">See full chart</a>
+                </div>
+
+                <!-- Purchase Input -->
+                <div class="purchase-input">
+                    <input type="number" value="1.0" class="quantity-input">
+                    <div class="unit-selectors">
+                        <button class="unit-btn active">Minutes</button>
+                        <button class="unit-btn">USD</button>
+                    </div>
+                </div>
+
+                <!-- Time Duration Buttons -->
+                <div class="duration-buttons">
+                    <button class="duration-btn">15 min</button>
+                    <button class="duration-btn">30 min</button>
+                    <button class="duration-btn">60 min</button>
+                </div>
+
+                <!-- Balance and Login -->
+                <div class="balance-section">
+                    <div class="balance-info">
+                        <span class="balance-label">Available Balance</span>
+                        <span class="balance-amount">$0.00</span>
+                    </div>
+                    <button class="login-btn">Login</button>
+                </div>
+
+                <!-- Footer Text -->
+                <div class="footer-text">
+                    <p>Estimate based on current market price</p>
+                    <p>Minimum buy amount is $2</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
