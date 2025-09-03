@@ -307,6 +307,28 @@ body {
     font-size: 32px;
     font-weight: 700;
     color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.name-text {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.name-accent {
+    color: #ff69b4;
+    font-size: 40px;
+    font-weight: 900;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
 }
 
 .verified-badge {
@@ -315,20 +337,41 @@ body {
 }
 
 .tag {
-    background: #333;
+    background: linear-gradient(135deg, #333 0%, #444 100%);
     color: white;
-    padding: 6px 12px;
+    padding: 8px 16px;
     border-radius: 20px;
     font-size: 12px;
     font-weight: 500;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     margin-bottom: 12px;
+    border: 1px solid #555;
+    transition: all 0.3s ease;
+}
+
+.tag:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+}
+
+.tag-icon {
+    font-size: 10px;
+    color: #ff69b4;
 }
 
 .description {
     color: #ccc;
     font-size: 16px;
     margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.description-highlight {
+    color: #ff69b4;
+    font-weight: 600;
+    text-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
 }
 
 .rating {
@@ -460,6 +503,22 @@ body {
     font-weight: 700;
     color: white;
     margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.title-main {
+    color: #ccc;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.title-accent {
+    color: #ff69b4;
+    font-size: 32px;
+    font-weight: 800;
+    text-shadow: 0 0 30px rgba(255, 105, 180, 0.5);
 }
 
 .access-description {
@@ -497,6 +556,14 @@ body {
     font-weight: 600;
     color: white;
     margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chat-title-icon {
+    color: #ff69b4;
+    font-size: 16px;
 }
 
 .chat-description {
@@ -639,6 +706,14 @@ body {
     font-weight: 600;
     color: white;
     margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.buy-title-icon {
+    color: #00d4aa;
+    font-size: 16px;
 }
 
 .price-info {
