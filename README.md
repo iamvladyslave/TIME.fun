@@ -1,46 +1,46 @@
 # TIME Token Showcase Platform
 
-Современная платформа для показа и продвижения крипто-токенов на блокчейне Solana.
+Modern platform for showcasing and promoting crypto tokens on the Solana blockchain.
 
-## 🌟 Возможности
+## 🌟 Features
 
 ### Frontend
-- **Hero Section** с анимированными розовыми часами в стиле "парящие между облаков"
-- **Показ токенов** в вертикальном формате с красивыми карточками
-- **Система отзывов** с 5-звездочным рейтингом
-- **Форма добавления токенов** для пользователей
-- **Адаптивный дизайн** для всех устройств
-- **Темная тема** с розовыми и бирюзовыми акцентами
+- **Hero Section** with animated pink clocks in "floating between clouds" style
+- **Token display** in vertical format with beautiful cards
+- **Review system** with 5-star rating
+- **Token submission form** for users
+- **Responsive design** for all devices
+- **Dark theme** with pink and turquoise accents
 
 ### Backend API
-- **RESTful API** для управления токенами и отзывами
-- **MongoDB база данных** с Mongoose ODM
-- **Валидация данных** на всех уровнях
-- **Система модерации** токенов и отзывов
-- **Поиск и фильтрация** по различным параметрам
-- **Статистика и аналитика** платформы
+- **RESTful API** for managing tokens and reviews
+- **MongoDB database** with Mongoose ODM
+- **Data validation** at all levels
+- **Moderation system** for tokens and reviews
+- **Search and filtering** by various parameters
+- **Statistics and analytics** for the platform
 
-## 🏗️ Архитектура
+## 🏗️ Architecture
 
 ```
-Проект/
-├── frontend/           # React/HTML фронтенд
-│   ├── index.html     # Главная страница
-│   ├── styles.css     # Стили
-│   └── script.js      # JavaScript логика
-├── backend/           # Node.js бекенд
-│   ├── models/        # Mongoose модели
-│   ├── routes/        # API роуты
-│   ├── middleware/    # Middleware функции
-│   └── scripts/       # Скрипты инициализации
-└── README.md          # Документация
+Project/
+├── frontend/           # React/HTML frontend
+│   ├── index.html     # Main page
+│   ├── styles.css     # Styles
+│   └── script.js      # JavaScript logic
+├── backend/           # Node.js backend
+│   ├── models/        # Mongoose models
+│   ├── routes/        # API routes
+│   ├── middleware/    # Middleware functions
+│   └── scripts/       # Initialization scripts
+└── README.md          # Documentation
 ```
 
-## 🚀 Быстрый старт
+## 🚀 Quick Start
 
-### 1. Frontend (уже готов)
+### 1. Frontend (already ready)
 ```bash
-# Фронтенд уже развернут на Vercel
+# Frontend is already deployed on Vercel
 # URL: https://timefun-sappy-gver7yi7b-vlads-projects-ce565d02.vercel.app
 ```
 
@@ -48,24 +48,24 @@
 ```bash
 cd backend
 
-# Установка зависимостей
+# Install dependencies
 npm install
 
-# Создание .env файла
+# Create .env file
 cp .env.example .env
-# Настройте переменные окружения
+# Configure environment variables
 
-# Запуск MongoDB (локально или Atlas)
+# Start MongoDB (locally or Atlas)
 mongod
 
-# Инициализация базы данных
+# Initialize database
 node scripts/init-db.js
 
-# Запуск сервера
+# Start server
 npm run dev
 ```
 
-### 3. Переменные окружения
+### 3. Environment Variables
 ```env
 PORT=5000
 NODE_ENV=development
@@ -74,38 +74,38 @@ FRONTEND_URL=http://localhost:3000
 JWT_SECRET=your-secret-key
 ```
 
-## 📱 Демо
+## 📱 Demo
 
 **Frontend**: https://timefun-sappy-gver7yi7b-vlads-projects-ce565d02.vercel.app
 
-**Backend API**: http://localhost:5000 (после запуска)
+**Backend API**: http://localhost:5000 (after starting)
 
 ## 🔧 API Endpoints
 
-### Токены
-- `GET /api/tokens` - Получить все токены
-- `POST /api/tokens` - Добавить новый токен
-- `GET /api/tokens/:id` - Получить конкретный токен
-- `PUT /api/tokens/:id` - Обновить токен
-- `DELETE /api/tokens/:id` - Удалить токен
+### Tokens
+- `GET /api/tokens` - Get all tokens
+- `POST /api/tokens` - Add new token
+- `GET /api/tokens/:id` - Get specific token
+- `PUT /api/tokens/:id` - Update token
+- `DELETE /api/tokens/:id` - Delete token
 
-### Отзывы
-- `GET /api/reviews/token/:tokenId` - Получить отзывы токена
-- `POST /api/reviews` - Добавить отзыв
-- `PUT /api/reviews/:id/helpful` - Отметить как полезный
+### Reviews
+- `GET /api/reviews/token/:tokenId` - Get token reviews
+- `POST /api/reviews` - Add review
+- `PUT /api/reviews/:id/helpful` - Mark as helpful
 
-### Статистика
-- `GET /api/tokens/stats/overview` - Общая статистика платформы
-- `GET /api/reviews/stats/token/:tokenId` - Статистика отзывов токена
+### Statistics
+- `GET /api/tokens/stats/overview` - Platform overview statistics
+- `GET /api/reviews/stats/token/:tokenId` - Token review statistics
 
-## 💾 Модели данных
+## 💾 Data Models
 
 ### Token
 ```javascript
 {
   name: "TIME Token",
   symbol: "TIME",
-  description: "Описание токена...",
+  description: "Token description...",
   contractAddress: "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
   network: "Solana",
   rating: 5.0,
@@ -120,28 +120,28 @@ JWT_SECRET=your-secret-key
   tokenId: "token_id",
   reviewerName: "John Doe",
   rating: 5,
-  content: "Отличный токен!",
+  content: "Great token!",
   status: "approved"
 }
 ```
 
-## 🔒 Безопасность
+## 🔒 Security
 
-- **Rate Limiting** - защита от DDoS атак
-- **Input Validation** - валидация всех входящих данных
-- **CORS** - настройка Cross-Origin Resource Sharing
-- **Helmet** - заголовки безопасности
-- **MongoDB Injection Protection** - защита от инъекций
+- **Rate Limiting** - DDoS attack protection
+- **Input Validation** - validation of all incoming data
+- **CORS** - Cross-Origin Resource Sharing configuration
+- **Helmet** - security headers
+- **MongoDB Injection Protection** - injection protection
 
-## 🎨 Дизайн
+## 🎨 Design
 
-- **Темная тема** с современным минималистичным дизайном
-- **Розовые и бирюзовые акценты** для выделения важных элементов
-- **Анимации** при наведении и загрузке
-- **Адаптивная верстка** для всех устройств
-- **Красивые градиенты** и тени
+- **Dark theme** with modern minimalist design
+- **Pink and turquoise accents** to highlight important elements
+- **Animations** on hover and loading
+- **Responsive layout** for all devices
+- **Beautiful gradients** and shadows
 
-## 🚀 Деплой
+## 🚀 Deployment
 
 ### Frontend (Vercel)
 ```bash
@@ -149,21 +149,21 @@ vercel --prod
 ```
 
 ### Backend
-- **Vercel Functions** - для простого деплоя
-- **Railway** - для полноценного Node.js приложения
-- **Heroku** - классический выбор
-- **DigitalOcean** - для полного контроля
+- **Vercel Functions** - for simple deployment
+- **Railway** - for full Node.js application
+- **Heroku** - classic choice
+- **DigitalOcean** - for full control
 
-## 🤝 Разработка
+## 🤝 Development
 
-### Добавление новых функций
-1. Обновите модели в `backend/models/`
-2. Добавьте валидацию в `backend/middleware/validation.js`
-3. Создайте API endpoints в `backend/routes/`
-4. Обновите фронтенд для работы с новым API
-5. Добавьте тесты
+### Adding new features
+1. Update models in `backend/models/`
+2. Add validation in `backend/middleware/validation.js`
+3. Create API endpoints in `backend/routes/`
+4. Update frontend to work with new API
+5. Add tests
 
-### Структура коммитов
+### Commit structure
 ```
 feat: add new token submission form
 fix: resolve CORS issue with frontend
@@ -172,38 +172,38 @@ style: improve button hover effects
 refactor: optimize database queries
 ```
 
-## 📊 Мониторинг
+## 📊 Monitoring
 
-- **Health Check**: `/health` endpoint для проверки состояния
-- **Логирование**: детальные логи всех операций
-- **Обработка ошибок**: централизованная обработка ошибок
-- **Валидация**: проверка всех входящих данных
+- **Health Check**: `/health` endpoint for status check
+- **Logging**: detailed logs of all operations
+- **Error handling**: centralized error handling
+- **Validation**: validation of all incoming data
 
-## 🆘 Поддержка
+## 🆘 Support
 
-При возникновении проблем:
+If you encounter problems:
 
-1. **Проверьте логи** сервера
-2. **Убедитесь**, что MongoDB запущена
-3. **Проверьте** переменные окружения
-4. **Создайте issue** в репозитории
+1. **Check server logs**
+2. **Make sure** MongoDB is running
+3. **Check** environment variables
+4. **Create an issue** in the repository
 
-## 📝 Лицензия
+## 📝 License
 
-MIT License - свободное использование и модификация
+MIT License - free use and modification
 
-## 🌟 Будущие улучшения
+## 🌟 Future Improvements
 
-- [ ] **Аутентификация пользователей** с JWT
-- [ ] **Админ панель** для модерации
-- [ ] **Уведомления** о новых токенах
-- [ ] **Интеграция с блокчейном** для верификации
-- [ ] **Мобильное приложение** React Native
-- [ ] **WebSocket** для real-time обновлений
-- [ ] **Кэширование** Redis для производительности
-- [ ] **Аналитика** Google Analytics
-- [ ] **SEO оптимизация** для лучшего ранжирования
+- [ ] **User authentication** with JWT
+- [ ] **Admin panel** for moderation
+- [ ] **Notifications** about new tokens
+- [ ] **Blockchain integration** for verification
+- [ ] **Mobile app** React Native
+- [ ] **WebSocket** for real-time updates
+- [ ] **Caching** Redis for performance
+- [ ] **Analytics** Google Analytics
+- [ ] **SEO optimization** for better ranking
 
 ---
 
-**Создано с ❤️ для крипто-сообщества**
+**Created with ❤️ for the crypto community**

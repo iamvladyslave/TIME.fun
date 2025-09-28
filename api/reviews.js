@@ -56,8 +56,7 @@ async function getReviews(req, res) {
         }
         
         const reviews = await Review.find({ 
-            tokenId: tokenId, 
-            status: 'approved' 
+            tokenId: tokenId 
         })
         .sort({ createdAt: -1 })
         .limit(10);
@@ -109,7 +108,7 @@ async function createReview(req, res) {
         
         res.status(201).json({
             success: true,
-            message: 'Review submitted successfully and is pending approval',
+            message: 'Review submitted successfully!',
             data: {
                 id: review._id,
                 tokenId: review.tokenId,

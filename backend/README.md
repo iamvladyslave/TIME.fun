@@ -1,57 +1,57 @@
 # TIME Token Backend
 
-Backend API для платформы показа крипто-токенов TIME.FUN
+Backend API for the TIME.FUN crypto token showcase platform
 
-## 🚀 Возможности
+## 🚀 Features
 
-- **Управление токенами**: Добавление, редактирование, удаление токенов
-- **Система отзывов**: Пользователи могут оставлять отзывы и оценки
-- **Валидация данных**: Проверка корректности входящих данных
-- **Модерация**: Система одобрения токенов и отзывов
-- **Поиск и фильтрация**: Поиск по названию, символу, сети
-- **Статистика**: Аналитика по токенам и отзывам
+- **Token Management**: Adding, editing, deleting tokens
+- **Review System**: Users can leave reviews and ratings
+- **Data Validation**: Checking correctness of incoming data
+- **Moderation**: System for approving tokens and reviews
+- **Search and Filtering**: Search by name, symbol, network
+- **Statistics**: Analytics for tokens and reviews
 
-## 🛠 Технологии
+## 🛠 Technologies
 
-- **Node.js** + **Express.js** - веб-сервер
-- **MongoDB** + **Mongoose** - база данных
-- **JWT** - аутентификация
-- **Express Validator** - валидация данных
-- **Helmet** - безопасность
-- **Rate Limiting** - защита от DDoS
+- **Node.js** + **Express.js** - web server
+- **MongoDB** + **Mongoose** - database
+- **JWT** - authentication
+- **Express Validator** - data validation
+- **Helmet** - security
+- **Rate Limiting** - DDoS protection
 
-## 📁 Структура проекта
+## 📁 Project Structure
 
 ```
 backend/
-├── models/          # Mongoose модели
-│   ├── Token.js     # Модель токена
-│   └── Review.js    # Модель отзыва
-├── routes/          # Express роуты
-│   ├── tokens.js    # API для токенов
-│   └── reviews.js   # API для отзывов
-├── middleware/      # Middleware функции
-│   └── validation.js # Валидация данных
-├── index.js         # Основной файл сервера
-├── package.json     # Зависимости
-└── README.md        # Документация
+├── models/          # Mongoose models
+│   ├── Token.js     # Token model
+│   └── Review.js    # Review model
+├── routes/          # Express routes
+│   ├── tokens.js    # API for tokens
+│   └── reviews.js   # API for reviews
+├── middleware/      # Middleware functions
+│   └── validation.js # Data validation
+├── index.js         # Main server file
+├── package.json     # Dependencies
+└── README.md        # Documentation
 ```
 
-## 🚀 Установка и запуск
+## 🚀 Installation and Setup
 
-### 1. Установка зависимостей
+### 1. Install dependencies
 ```bash
 cd backend
 npm install
 ```
 
-### 2. Настройка переменных окружения
-Создайте файл `.env` на основе `.env.example`:
+### 2. Configure environment variables
+Create `.env` file based on `.env.example`:
 ```bash
 cp .env.example .env
 ```
 
-Настройте переменные:
+Configure variables:
 ```env
 PORT=5000
 NODE_ENV=development
@@ -60,35 +60,35 @@ FRONTEND_URL=http://localhost:3000
 JWT_SECRET=your-secret-key
 ```
 
-### 3. Запуск MongoDB
+### 3. Start MongoDB
 ```bash
-# Локально
+# Locally
 mongod
 
-# Или используйте MongoDB Atlas (облачная база)
+# Or use MongoDB Atlas (cloud database)
 ```
 
-### 4. Запуск сервера
+### 4. Start server
 ```bash
-# Режим разработки
+# Development mode
 npm run dev
 
-# Продакшн
+# Production
 npm start
 ```
 
 ## 📚 API Endpoints
 
-### Токены
+### Tokens
 
 #### `GET /api/tokens`
-Получить все активные токены
+Get all active tokens
 ```bash
 curl "http://localhost:5000/api/tokens?page=1&limit=10&network=Solana"
 ```
 
 #### `POST /api/tokens`
-Добавить новый токен
+Add new token
 ```bash
 curl -X POST "http://localhost:5000/api/tokens" \
   -H "Content-Type: application/json" \
@@ -103,13 +103,13 @@ curl -X POST "http://localhost:5000/api/tokens" \
 ```
 
 #### `GET /api/tokens/:id`
-Получить конкретный токен
+Get specific token
 ```bash
 curl "http://localhost:5000/api/tokens/64f1a2b3c4d5e6f7a8b9c0d1"
 ```
 
 #### `PUT /api/tokens/:id`
-Обновить токен
+Update token
 ```bash
 curl -X PUT "http://localhost:5000/api/tokens/64f1a2b3c4d5e6f7a8b9c0d1" \
   -H "Content-Type: application/json" \
@@ -117,21 +117,21 @@ curl -X PUT "http://localhost:5000/api/tokens/64f1a2b3c4d5e6f7a8b9c0d1" \
 ```
 
 #### `DELETE /api/tokens/:id`
-Удалить токен (soft delete)
+Delete token (soft delete)
 ```bash
 curl -X DELETE "http://localhost:5000/api/tokens/64f1a2b3c4d5e6f7a8b9c0d1"
 ```
 
-### Отзывы
+### Reviews
 
 #### `GET /api/reviews/token/:tokenId`
-Получить отзывы для токена
+Get reviews for token
 ```bash
 curl "http://localhost:5000/api/reviews/token/64f1a2b3c4d5e6f7a8b9c0d1?page=1&limit=10&sort=newest"
 ```
 
 #### `POST /api/reviews`
-Добавить отзыв
+Add review
 ```bash
 curl -X POST "http://localhost:5000/api/reviews" \
   -H "Content-Type: application/json" \
@@ -144,68 +144,68 @@ curl -X POST "http://localhost:5000/api/reviews" \
 ```
 
 #### `PUT /api/reviews/:id/helpful`
-Отметить отзыв как полезный
+Mark review as helpful
 ```bash
 curl -X PUT "http://localhost:5000/api/reviews/64f1a2b3c4d5e6f7a8b9c0d1/helpful"
 ```
 
-## 🔒 Безопасность
+## 🔒 Security
 
-- **Rate Limiting**: Ограничение количества запросов
-- **Input Validation**: Валидация всех входящих данных
-- **CORS**: Настройка Cross-Origin Resource Sharing
-- **Helmet**: Заголовки безопасности
-- **MongoDB Injection Protection**: Mongoose защищает от SQL инъекций
+- **Rate Limiting**: Request rate limiting
+- **Input Validation**: Validation of all incoming data
+- **CORS**: Cross-Origin Resource Sharing configuration
+- **Helmet**: Security headers
+- **MongoDB Injection Protection**: Mongoose protects against SQL injections
 
-## 📊 Модели данных
+## 📊 Data Models
 
 ### Token Schema
 ```javascript
 {
-  name: String,           // Название токена
-  symbol: String,         // Символ токена
-  description: String,    // Описание
-  contractAddress: String, // Адрес контракта
-  network: String,        // Сеть (Solana, Ethereum, etc.)
-  logoUrl: String,        // URL логотипа
-  website: String,        // Веб-сайт
+  name: String,           // Token name
+  symbol: String,         // Token symbol
+  description: String,    // Description
+  contractAddress: String, // Contract address
+  network: String,        // Network (Solana, Ethereum, etc.)
+  logoUrl: String,        // Logo URL
+  website: String,        // Website
   twitter: String,        // Twitter
   telegram: String,       // Telegram
   instagram: String,      // Instagram
-  chartLink: String,      // Ссылка на график
-  rating: Number,         // Средний рейтинг
-  reviewCount: Number,    // Количество отзывов
-  status: String,         // Статус (pending/active/rejected)
-  submittedBy: String,    // Кто добавил
-  submittedAt: Date,      // Дата добавления
-  tags: [String]          // Теги
+  chartLink: String,      // Chart link
+  rating: Number,         // Average rating
+  reviewCount: Number,    // Review count
+  status: String,         // Status (pending/active/rejected)
+  submittedBy: String,    // Who added it
+  submittedAt: Date,      // Submission date
+  tags: [String]          // Tags
 }
 ```
 
 ### Review Schema
 ```javascript
 {
-  tokenId: ObjectId,      // ID токена
-  reviewerName: String,   // Имя рецензента
-  reviewerEmail: String,  // Email (опционально)
-  rating: Number,         // Оценка (1-5)
-  title: String,          // Заголовок отзыва
-  content: String,        // Содержание отзыва
-  status: String,         // Статус (pending/approved/rejected)
-  helpfulCount: Number,   // Количество "полезно"
-  reportedCount: Number,  // Количество жалоб
-  isVerified: Boolean     // Верифицированный пользователь
+  tokenId: ObjectId,      // Token ID
+  reviewerName: String,   // Reviewer name
+  reviewerEmail: String,  // Email (optional)
+  rating: Number,         // Rating (1-5)
+  title: String,          // Review title
+  content: String,        // Review content
+  status: String,         // Status (pending/approved/rejected)
+  helpfulCount: Number,   // Helpful count
+  reportedCount: Number,  // Report count
+  isVerified: Boolean     // Verified user
 }
 ```
 
-## 🚀 Деплой
+## 🚀 Deployment
 
 ### Vercel Functions
 ```bash
-# Установите Vercel CLI
+# Install Vercel CLI
 npm i -g vercel
 
-# Деплой
+# Deploy
 vercel --prod
 ```
 
@@ -220,29 +220,29 @@ EXPOSE 5000
 CMD ["npm", "start"]
 ```
 
-## 🤝 Разработка
+## 🤝 Development
 
-### Добавление новых полей
-1. Обновите схему в `models/`
-2. Добавьте валидацию в `middleware/validation.js`
-3. Обновите API endpoints
-4. Добавьте тесты
+### Adding new fields
+1. Update schema in `models/`
+2. Add validation in `middleware/validation.js`
+3. Update API endpoints
+4. Add tests
 
-### Логирование
+### Logging
 ```javascript
 console.log('Info:', message);
 console.error('Error:', error);
 console.warn('Warning:', warning);
 ```
 
-## 📝 Лицензия
+## 📝 License
 
-MIT License - см. файл LICENSE
+MIT License - see LICENSE file
 
-## 🆘 Поддержка
+## 🆘 Support
 
-При возникновении проблем:
-1. Проверьте логи сервера
-2. Убедитесь, что MongoDB запущена
-3. Проверьте переменные окружения
-4. Создайте issue в репозитории
+If you encounter problems:
+1. Check server logs
+2. Make sure MongoDB is running
+3. Check environment variables
+4. Create an issue in the repository

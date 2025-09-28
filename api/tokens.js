@@ -1,5 +1,5 @@
 // Vercel Function для работы с токенами
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 // Подключение к MongoDB Atlas (бесплатно)
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://username:password@cluster.mongodb.net/time-tokens?retryWrites=true&w=majority';
@@ -53,8 +53,7 @@ async function getTokens(req, res) {
         await connectDB();
         
         const tokens = await Token.find({ status: 'active' })
-            .sort({ rating: -1, createdAt: -1 })
-            .limit(10);
+            .sort({ rating: -1, createdAt: -1 });
         
         res.json({
             success: true,
@@ -99,7 +98,7 @@ async function createToken(req, res) {
         
         const token = new Token({
             ...tokenData,
-            status: 'pending',
+            status: 'active', // Сразу делаем активным
             submittedAt: new Date()
         });
         
